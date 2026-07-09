@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calculator-v1';
+const CACHE_NAME = 'calculator-1.0.0';
 const ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json'];
 
 self.addEventListener('install', (event) => {

@@ -98,6 +98,10 @@ button:active {
   transform: translateY(1px);
 }
 
+.title {
+  text-align: center;
+}
+
 .result {
   margin-top: 20px;
   padding: 16px;
