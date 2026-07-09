@@ -2,12 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <meta name="theme-color" content="#2563eb" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Calculator</title>
     <link rel="manifest" href="manifest.json" />
-    <link rel="icon" href="icons/icon-192.png" />
-    <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <link rel="stylesheet" href="style.css" />
     <script src="app.js" defer></script>
   </head>
@@ -30,6 +28,10 @@
           <label for="input4">Time to go</label>
           <input type="number" id="input4" inputmode="decimal" step="any" required />
         </div>
+        <div class="field">
+          <label for="timezone">Time zone</label>
+          <select id="timezone" required></select>
+        </div>
 
         <button type="submit">Calculate</button>
       </form>
@@ -37,6 +39,11 @@
       <div id="result" class="result" hidden>
         <span class="result-label">Delta time</span>
         <span id="result-value" class="result-value">0</span>
+      </div>
+
+      <div id="arrival-result" class="result" hidden>
+        <span class="result-label">Arrival time</span>
+        <span id="arrival-value" class="result-value">0</span>
       </div>
     </main>
   </body>

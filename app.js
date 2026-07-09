@@ -7,6 +7,23 @@ function calculate(reqSpeed, wantedReqSpeed, sog, timeToGo) {
 const form = document.getElementById('calc-form');
 const resultBox = document.getElementById('result');
 const resultValue = document.getElementById('result-value');
+const arrivalBox = document.getElementById('arrival-result');
+const arrivalValue = document.getElementById('arrival-value');
+const timezoneSelect = document.getElementById('timezone');
+
+function populateTimezones() {
+  const localOffset = Math.round(-new Date().getTimezoneOffset() / 60);
+
+  for (let offset = -12; offset <= 14; offset++) {
+    const option = document.createElement('option');
+    option.value = String(offset);
+    option.textContent = `GMT${offset >= 0 ? '+' : ''}${offset}`;
+    if (offset === localOffset) option.selected = true;
+    timezoneSelect.appendChild(option);
+  }
+}
+
+populateTimezones();
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -17,6 +34,15 @@ form.addEventListener('submit', (e) => {
 
   resultValue.textContent = Number.isInteger(result) ? result : result.toFixed(2);
   resultBox.hidden = false;
+
+  const gmtOffset = parseFloat(timezoneSelect.value);
+  const arrivalDate = new Date(Date.now() + (result + gmtOffset) * 60 * 60 * 1000);
+  arrivalValue.textContent = arrivalDate.toLocaleString('en-GB', {
+    timeZone: 'UTC',
+    dateStyle: 'medium',
+    timeStyle: 'medium',
+  });
+  arrivalBox.hidden = false;
 });
 
 if ('serviceWorker' in navigator) {
